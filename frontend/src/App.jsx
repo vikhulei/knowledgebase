@@ -42,7 +42,7 @@ function App() {
             <Routes>
               {/* Main Knowledge Base */}
               <Route path="/" element={<Home />} />
-              <Route path="/categories/:id" element={<CategoryPage />} />
+              <Route path="/categories/:id/:subcategory" element={<CategoryPage />} />
               <Route path="/articles/:id" element={<ArticlePage />} />
               <Route path="/search" element={<SearchResults />} />
 

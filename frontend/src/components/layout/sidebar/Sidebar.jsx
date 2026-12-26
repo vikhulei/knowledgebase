@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import {
   LuHouse,
@@ -52,7 +52,6 @@ const createSlug = (text) =>
 
 const Sidebar = () => {
   const [expanded, setExpanded] = useState({});
-  const navigate = useNavigate();
 
   const toggleCategory = (label) => {
     setExpanded((prev) => ({
@@ -90,27 +89,12 @@ const Sidebar = () => {
                   {Icon && <Icon size={19} />}
                 </NavIcon>
 
-                <NavLabel
-                
-                  onClick={() => {
-                    e.stopPropagation();
-                    navigate(`/categories/${categorySlug}`)
-                  }
-                  }
-                >
+                <NavLabel>
                   {category.label}
                 </NavLabel>
-
-                {/* <ExpandButton
-                  type="button"
-                  onClick={() => toggleCategory(category.label)}
-                  aria-label={`Toggle ${category.label}`}
-                  aria-expanded={!!isExpanded}
-                > */}
                   {isExpanded
                     ? <LuChevronDown size={17} />
                     : <LuChevronRight size={17} />}
-                {/* </ExpandButton> */}
               </NavItem>
 
               {isExpanded && (
